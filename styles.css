@@ -1,0 +1,518 @@
+:root {
+  --card-bg: #f8d258;
+  --green: #21a038;
+  --blue: #1a73e8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #fff;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  background: #fff;
+}
+
+.frame {
+  position: relative;
+  width: min(100vw, 1366px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+}
+
+.frame-img {
+  width: 100%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.frame-fragment {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  z-index: 70;
+}
+
+.hotspot {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 0, 0, 0);
+  cursor: pointer;
+  z-index: 40;
+}
+
+.hotspot.is-disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid rgba(33, 160, 56, 0.7);
+  outline-offset: 2px;
+}
+
+.drag-source {
+  cursor: grab;
+}
+
+.figma-card {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: calc(var(--w) * 100%);
+  height: calc(var(--h) * 100%);
+  border-radius: 24px;
+  background-color: var(--card-bg);
+  background-image: var(--card-image, none);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  z-index: 15;
+  box-shadow: none;
+  touch-action: none;
+}
+
+.figma-card.is-preview {
+  pointer-events: none;
+  touch-action: auto;
+}
+
+.figma-card.is-preview .sticker {
+  cursor: default;
+}
+
+.card-eraser {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: calc(var(--w) * 100%);
+  height: calc(var(--h) * 100%);
+  border-radius: 24px;
+  background: #edf8f1;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.card-eraser.editor-eraser {
+  border-radius: 24px;
+}
+
+.bg-thumb-cover {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  background: var(--thumb-bg);
+  z-index: 41;
+  pointer-events: none;
+}
+
+.bg-thumb-cleaner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 0 12px 0 12px;
+  background: var(--thumb-bg);
+  z-index: 42;
+  pointer-events: none;
+}
+
+.bg-first-cleaner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e7f6eb;
+  z-index: 41;
+  pointer-events: none;
+}
+
+.bg-thumb-replacement {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  display: block;
+  z-index: 42;
+  pointer-events: none;
+}
+
+.bg-check {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 43;
+  pointer-events: none;
+}
+
+.figma-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 44%);
+  pointer-events: none;
+}
+
+.figma-logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16.39%;
+  aspect-ratio: 1;
+  z-index: 30;
+}
+
+.tip-svg {
+  position: absolute;
+  display: block;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.tip-svg-add {
+  left: 38.58%;
+  top: 15.58%;
+  width: 30.09%;
+}
+
+.tip-svg-edit {
+  left: 21.72%;
+  top: 66.06%;
+  width: 32.28%;
+}
+
+.tool-panel-cleaner {
+  position: absolute;
+  display: block;
+  background: #edf8f1;
+  pointer-events: none;
+}
+
+.tool-panel-cleaner {
+  z-index: 44;
+}
+
+.status-toast {
+  position: fixed;
+  left: 50%;
+  top: 32px;
+  width: 325px;
+  height: 90px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.status-toast img {
+  position: absolute;
+  left: -34px;
+  top: -64px;
+  width: 869px;
+  height: 947px;
+  display: block;
+  pointer-events: none;
+}
+
+.new-design-button-img {
+  position: absolute;
+  width: 281px;
+  height: 67px;
+  display: block;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.drag-preview {
+  position: fixed;
+  left: -1000px;
+  top: -1000px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.status-toast-close {
+  position: absolute;
+  right: 8px;
+  top: 11px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.figma-logo img,
+.figma-chip img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.figma-chip {
+  position: absolute;
+  left: 10.1%;
+  top: 36.4%;
+  width: 13.2%;
+  height: 16.8%;
+  z-index: 30;
+}
+
+.figma-mir {
+  position: absolute;
+  right: 6.2%;
+  bottom: 12.2%;
+  font-size: clamp(18px, 2.6vw, 42px);
+  font-weight: 800;
+  color: #242424;
+  z-index: 30;
+}
+
+.sticker {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: calc(var(--size) * 1%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--rot));
+  z-index: var(--z);
+  cursor: grab;
+  user-select: none;
+}
+
+.sticker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.sticker img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.sticker.selected {
+  outline: none;
+}
+
+.sticker.selected::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px dashed #006be5;
+  border-radius: 4px;
+}
+
+.sticker.selected::after {
+  content: none;
+}
+
+.rotate-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #006be5;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.rotate-handle[data-handle="nw"] { left: -13px; top: -13px; }
+.rotate-handle[data-handle="n"] { left: calc(50% - 5px); top: -13px; }
+.rotate-handle[data-handle="ne"] { right: -13px; top: -13px; }
+.rotate-handle[data-handle="e"] { right: -13px; top: calc(50% - 5px); }
+.rotate-handle[data-handle="se"] { right: -13px; bottom: -13px; }
+.rotate-handle[data-handle="s"] { left: calc(50% - 5px); bottom: -13px; }
+.rotate-handle[data-handle="sw"] { left: -13px; bottom: -13px; }
+.rotate-handle[data-handle="w"] { left: -13px; top: calc(50% - 5px); }
+
+.rotate-handle:active {
+  cursor: grabbing;
+}
+
+.tool-panel {
+  position: absolute;
+  left: calc(var(--panel-x, 0.5254) * 100%);
+  top: calc(var(--panel-y, 0.7199) * 100%);
+  width: calc(var(--panel-w, 0.3065) * 100%);
+  height: calc(var(--panel-h, 0.1001) * 100%);
+  z-index: 45;
+  display: grid;
+  padding: 11px 15px 22px 15px;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.tool-panel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.layer-panel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tool-panel button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.tool-panel button:disabled {
+  cursor: default;
+}
+
+.round-card-thumb {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.round-card-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  z-index: 4;
+}
+
+.round-card-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 2px solid #24b23e;
+  z-index: 5;
+}
+
+.round-card-inner {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.round-card-preview {
+  position: absolute;
+  left: -16px;
+  top: 0;
+  width: 86px;
+  height: 54px;
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  background-image: var(--card-image, none);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.round-card-check {
+  position: absolute;
+  left: 1px;
+  top: 36px;
+  width: 28px;
+  height: 28px;
+  z-index: 6;
+}
+
+.round-card-logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16.39%;
+  aspect-ratio: 1;
+  z-index: 30;
+}
+
+.round-card-chip {
+  position: absolute;
+  left: 10.1%;
+  top: 36.4%;
+  width: 13.2%;
+  height: 16.8%;
+  z-index: 30;
+}
+
+.round-card-logo img,
+.round-card-chip img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.ready-button {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  z-index: 50;
+}
+
+.ready-button-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .app {
+    place-items: start;
+  }
+
+  .frame {
+    width: 1366px;
+    transform-origin: top left;
+    transform: scale(calc(100vw / 1366));
+    margin-bottom: calc((100vw / 1366 - 1) * 938px);
+  }
+}
